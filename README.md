@@ -6,6 +6,8 @@
 
 > Portfolio project. Not medical, legal, or billing advice. It never says a bill is wrong; it helps you ask good questions.
 
+For the product story (user, decisions, trade-offs, results), see the [case study](docs/CASE_STUDY.md).
+
 ![Explanation tab](docs/images/app-explanation.png)
 ![What will be sent to the cloud model](docs/images/app-payload.png)
 

@@ -2,6 +2,7 @@
 
 | File | What it covers |
 |---|---|
+| [CASE_STUDY.md](CASE_STUDY.md) | The product story: user, decisions, trade-offs, results, and interview notes |
 | [privacy.md](privacy.md) | What leaves the device, the privacy layers, cloud provider data handling, local mode |
 | [stateless.md](stateless.md) | The "nothing stored" claims and how each was tested, plus known limits |
 | [rules.md](rules.md) | Definitions of every figure and flag, assumptions, thresholds, and a changelog |
