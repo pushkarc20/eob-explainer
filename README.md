@@ -252,7 +252,7 @@ streamlit run app.py
 
 - **Built-in mode needs no key and sends nothing.** Choose a sample claim in the sidebar.
 - **Cloud mode:** copy `.env.example` to `.env` and add an Anthropic API key. Use a dedicated key in its own workspace with a spend limit; an explanation costs about a cent. Never commit `.env`.
-- **Tests (about 200):** `pytest -q` (no key or network needed; cloud paths use a fake model).
+- **Tests (248 at v0.2.0):** `pytest -q` (no key or network needed; cloud paths use a fake model).
 - **Evaluation:** `python scripts/run_eval.py` (rules engine, free) and `python scripts/run_ai_eval.py` (calls Claude and asks before spending).
 - Other scripts: `scripts/preview_payload.py` (show exactly what would be sent), `scripts/explain_eob.py`, `scripts/draft_message.py`.
 
