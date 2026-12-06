@@ -37,7 +37,17 @@ Jobs to be done:
 2. "Tell me whether anything is worth asking about."
 3. "Help me ask, without starting from a blank page."
 
-Not built: caregivers or advocates acting for someone else; providers (that is the planned Project B).
+Not built: caregivers or advocates acting for someone else; providers (see [Project B](https://github.com/pushkarc20/pa-requirements-checker), a separate project for clinic staff).
+
+### Where the data would come from in real use
+
+Loading a file is a demo shortcut; a real member would never handle FHIR JSON. Realistic routes:
+
+- **Inside the health plan's own app or member portal,** which already holds the claim.
+- **A third-party consumer app** that the member connects to their plan through the Patient Access API (section 1). It receives claims in the CARIN Blue Button format this project reads.
+- **A PDF or paper EOB,** which is how most people receive one today. Not built (section 5).
+
+In each case the product reaches members through a health plan or an app company. Nobody would run it from a command line.
 
 ## 3. Product principles
 
@@ -270,8 +280,9 @@ tests/                 Unit, privacy, stateless, and headless UI tests
 
 ## 14. What is next
 
-- **Project B: a provider-side prior authorization assistant** that reuses `healthcore` (FHIR helpers, the privacy layer, the verify-then-fall-back pattern, the evaluation harness). CMS-0057-F's Prior Authorization API requirements take effect around January 2027.
-- **A held-out evaluation set,** then cross-claim duplicates, PDF EOBs, and an in-network flag.
+- **Done since the first plan:** the held-out evaluation set (section 9).
+- **Still open here:** prompt v3, cross-claim duplicates, PDF EOBs, and an in-network flag (see Known issues).
+- **Related projects:** [Project B](https://github.com/pushkarc20/pa-requirements-checker), a provider-side prior authorization documentation checker. It copied two files from this repository instead of sharing `healthcore` as a package, so the two projects stay independent. [Project C](https://github.com/pushkarc20/mcp-action-testkit), a test kit for how well an AI assistant uses actions exposed through MCP.
 - **A separate idea:** a "nothing leaves the device" tool for personal finance or health data, run entirely on a local model. It needs more memory than an 8 GB laptop.
 
 ## 15. How this was built
