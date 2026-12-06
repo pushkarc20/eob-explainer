@@ -4,6 +4,9 @@ The model is never trusted: every number, flag and phrase is verified in code be
 the user. Problem messages contain no source identifiers, so they are safe to send back to the model.
 Known limit: this cannot catch a true number used in the wrong place (for example "$0" where the EOB
 reports nothing). The evaluation set and an LLM judge look for that in Step 9.
+Amounts must be written as figures: money or percentages in words ("forty-five dollars", "twenty
+percent"), with a unit word ("45 dollars", "USD 45") or as a fraction ("half of the bill") are rejected,
+because the number checks below only read figures.
 """
 import re
 from dataclasses import dataclass
@@ -19,6 +22,18 @@ DOLLAR = re.compile(r"\$\s?(\d[\d,]*(?:\.\d+)?)")
 BARE_DECIMAL = re.compile(r"(?<![\d$.,])(\d[\d,]*\.\d{2})(?!\d)")
 PERCENT = re.compile(r"(\d+(?:\.\d+)?)\s?(?:%|percent)", re.IGNORECASE)
 GUIDANCE = re.compile(r"insurer|insurance|provider|billing office", re.IGNORECASE)
+_NUMBER_WORD = (
+    r"(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen"
+    r"|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety"
+    r"|hundred|thousand|million)"
+)
+UNCHECKABLE_AMOUNT = re.compile(
+    rf"\b{_NUMBER_WORD}(?:[\s-]+(?:and[\s-]+)?{_NUMBER_WORD})*\s+(?:dollars?|cents?|bucks|percent|per\s?cent)\b"
+    r"|\b\d[\d,]*(?:\.\d+)?\s*(?:dollars?|cents?|bucks)\b"
+    r"|\bUSD\b"
+    r"|\b(?:half|(?:a|one)\s+(?:third|quarter)|two[\s-]thirds|three[\s-]quarters)\s+(?:of\s+)?(?:the|your|that|this)\b",
+    re.IGNORECASE,
+)
 
 
 @dataclass(frozen=True)
@@ -45,6 +60,11 @@ def extract_amounts(text: str) -> set[Decimal]:
 
 def _percents(text: str) -> set[Decimal]:
     return {number for token in PERCENT.findall(text) if (number := _decimal(token)) is not None}
+
+
+def find_uncheckable_amounts(text: str) -> list[str]:
+    """Amounts the number checks cannot read: written in words, with a unit word, or as a fraction."""
+    return sorted({" ".join(match.group(0).lower().split()) for match in UNCHECKABLE_AMOUNT.finditer(text)})
 
 
 def _grounding_texts(payload: CloudPayload) -> list[str]:
@@ -94,6 +114,14 @@ def validate_explanation(
         problems.append(Problem(
             "ungrounded_percent",
             f"These percentages are not in the data: {shown}. Do not calculate or state percentages.",
+        ))
+
+    uncheckable = find_uncheckable_amounts(text)
+    if uncheckable:
+        problems.append(Problem(
+            "uncheckable_amount",
+            "Write every amount as a figure from the JSON (for example $45.00 or 20%), never in words or as a"
+            " fraction. Rewrite: " + ", ".join(uncheckable) + ".",
         ))
 
     banned = find_banned(text)
