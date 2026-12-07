@@ -14,5 +14,8 @@ __pycache__/
 # Downloaded CMS data (terms of use not yet confirmed; never commit)
 data/
 
+# Blind review: the A/B mapping stays out of git until the verdicts are committed
+docs/eval/human_review/mapping.json
+
 # OS / editor
 .DS_Store
