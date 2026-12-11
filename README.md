@@ -204,7 +204,7 @@ Every system showed every expected money figure on both sets, no answer containe
 
 - **What the AI adds** is explaining what the claim means (key point about 3.7 to 4.3 against 3.1 to 3.2 for the built-in version) and slightly easier reading. **The built-in explanation is the most faithful:** 6 and 2 unsupported claims, against 17 to 35 and 11 to 26 for the AI configurations. That is why code verification and the fallback stay.
 - **v2 against v1:** the concision gain held on unseen claims (+0.84 on the development set, +1.00 held-out), and so did the cost. Key point fell on both (-0.20 and -0.33). v2 trades some "what this means" for tighter answers, and recovering it is the goal for v3.
-- **Low effort saved almost nothing** (about 1% to 2%), so effort is not the cost driver. Haiku's saving comes from the model's price. Haiku also wrote about 2.4 times as many output tokens as Sonnet and was not faster in these runs; the cause was not investigated.
+- **Low effort saved almost nothing** (about 1% to 2%), so effort is not the cost driver. Haiku's saving comes from the model's price. Haiku also wrote about 2.4 times as many output tokens as Sonnet and was not faster in these runs. The extra tokens are not in the visible answer (see Known issues).
 - **Run-to-run variation is real.** On the development set, one v2 answer fell back to the built-in explanation after a banned phrase; in the previous run of the same configuration it needed one retry instead. Single-case differences are noise.
 
 ### Caveats
@@ -242,7 +242,7 @@ Every system showed every expected money figure on both sets, no answer containe
 Tracked on the [issues page](https://github.com/pushkarc20/eob-explainer/issues).
 
 - Prompt v2 trades some "what this means" (key point) for concision. A v3 prompt should try to recover it, judged on a fresh held-out set, since the current one has been used once.
-- Haiku wrote about 2.4 times as many output tokens as Sonnet and was not faster; the cause was not investigated.
+- Haiku wrote about 2.4 times as many output tokens as Sonnet and was not faster. On the saved runs (AI-written answers only, fields `output_tokens` and `text` in `docs/eval/runs/` and `docs/eval/runs_heldout/`), Haiku averaged about 1,265 output tokens against Sonnet's 500 on the development set, and about 1,225 against 516 on the held-out set, while the visible answers are the same length (about 230 words). So the extra tokens are not in the answer. The likely cause is hidden thinking, because the request sets no `thinking` option and leaves the effort setting out for Haiku, but the saved runs do not separate thinking tokens, so this is a hypothesis, not a result. One small run with thinking turned off would settle it.
 - Repeated charges are only detected within one claim, and PDF or scanned EOBs are not supported.
 - Local mode (Ollama) has guards and tests but was never evaluated.
 
