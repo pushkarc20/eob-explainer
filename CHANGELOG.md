@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+Changes after v0.2.0. The prompts, flags, rules engine and saved evaluation runs are unchanged, and no evaluation was re-run.
+
+- Validator: explanations that write an amount in words ("forty-five dollars", "twenty percent"), with a unit word ("45 dollars", "USD 45") or as a fraction ("half of the bill") are now rejected and sent back for the one retry, because the number checks only read figures. The validator is stricter than in the v0.2.0 runs, so an answer that passed then could now be retried or fall back to the built-in text; the v0.2.0 results in the README were produced with the earlier validator.
+- CI installs the exact versions in `requirements.lock.txt` and runs `pip check`. Tests keep the lock file pinned, complete, and used by CI.
+- Dependencies: `filelock` 4.2.9 to 4.3.3, for Dependabot alerts (a transitive dependency through `tldextract`).
+- Evaluation: a blind human review of Sonnet against Haiku is pre-registered (`docs/human_review_plan.md`): plan, decision rule as code (`src/eob/human_review.py`), tests, and the blank review sheet with the mapping hash. It has not been graded, and the default model is unchanged.
+- Docs: PM case study (`docs/CASE_STUDY.md`), README data routes and links to Projects B and C, and a corrected test count.
+
 ## v0.2.0 (2026-11-26)
 
 Evaluation release: a held-out set, a judge fix, and a cost-versus-quality comparison. No prompt changed.
