@@ -248,7 +248,7 @@ Tracked on the [issues page](https://github.com/pushkarc20/eob-explainer/issues)
 
 ## 12. Run it
 
-Requires Python 3.10 to 3.13.
+Requires Python 3.11 to 3.13 (all three run in CI).
 
 ```bash
 git clone https://github.com/pushkarc20/eob-explainer.git

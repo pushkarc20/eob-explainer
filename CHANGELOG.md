@@ -6,6 +6,7 @@ Changes after v0.2.0. The prompts, flags, rules engine and saved evaluation runs
 
 - Validator: explanations that write an amount in words ("forty-five dollars", "twenty percent"), with a unit word ("45 dollars", "USD 45") or as a fraction ("half of the bill") are now rejected and sent back for the one retry, because the number checks only read figures. The validator is stricter than in the v0.2.0 runs, so an answer that passed then could now be retried or fall back to the built-in text; the v0.2.0 results in the README were produced with the earlier validator.
 - CI installs the exact versions in `requirements.lock.txt` and runs `pip check`. Tests keep the lock file pinned, complete, and used by CI.
+- Python versions: CI now tests 3.11, 3.12 and 3.13. The minimum is raised from 3.10 to 3.11, because the locked dependencies cannot be installed on 3.10 (the locked `altair` needs 3.11 or later), so the earlier 3.10 claim had never been tested.
 - Dependencies: `filelock` 4.2.9 to 4.3.3, for Dependabot alerts (a transitive dependency through `tldextract`).
 - Evaluation: a blind human review of Sonnet against Haiku is pre-registered (`docs/human_review_plan.md`): plan, decision rule as code (`src/eob/human_review.py`), tests, and the blank review sheet with the mapping hash. It has not been graded, and the default model is unchanged.
 - Docs: PM case study (`docs/CASE_STUDY.md`), README data routes and links to Projects B and C, and a corrected test count.
