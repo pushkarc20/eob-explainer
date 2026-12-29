@@ -17,7 +17,8 @@ backs it. Synthetic or public example data only; independent of my employer
 ## 2. Why now
 
 - CMS-0057-F requires Medicare Advantage, Medicaid and CHIP, and exchange plans to run
-  FHIR-based APIs, building on the 2020 Patient Access rule. Claims data is becoming
+  FHIR-based APIs, building on the 2020 Patient Access rule; the prior authorization data it
+  adds excludes drugs. Claims data is becoming
   machine-readable, but raw FHIR is unreadable to a patient. The gap is explanation
   ([README](../README.md), section 1).
 - The project uses the HL7 CARIN Blue Button R4 format, so it models what a consumer app
