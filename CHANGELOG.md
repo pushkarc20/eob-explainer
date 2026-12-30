@@ -8,6 +8,7 @@ Changes after v0.2.0. The prompts, flags, rules engine and saved evaluation runs
 - CI installs the exact versions in `requirements.lock.txt` and runs `pip check`. Tests keep the lock file pinned, complete, and used by CI.
 - Python versions: CI now tests 3.11, 3.12 and 3.13. The minimum is raised from 3.10 to 3.11, because the locked dependencies cannot be installed on 3.10 (the locked `altair` needs 3.11 or later), so the earlier 3.10 claim had never been tested.
 - Dependencies: `filelock` 4.2.9 to 4.3.3, for Dependabot alerts (a transitive dependency through `tldextract`).
+- Security: `SECURITY.md` now lists a known dependency advisory (Pillow, alert 31, no fixed release yet) with the reason no change was made.
 - Evaluation: a blind human review of Sonnet against Haiku is pre-registered (`docs/human_review_plan.md`): plan, decision rule as code (`src/eob/human_review.py`), tests, and the blank review sheet with the mapping hash. It has not been graded, and the default model is unchanged.
 - Docs: PM case study (`docs/CASE_STUDY.md`), README data routes and links to Projects B and C, a corrected test count, and a note that the prior authorization data CMS-0057-F adds to the Patient Access API excludes drugs.
 
